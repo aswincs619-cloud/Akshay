@@ -103,8 +103,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (typeof gsap !== "undefined" && introScreen) {
 
-                mainContent.classList.add("visible");
-
                 gsap.set(
                     ".intro-content, .intro-monogram, .intro-ornament",
                     { opacity: 0 }
