@@ -113,19 +113,55 @@ select {
 
     text-align: center;
 
+    overflow: hidden;
     background:
-
-        radial-gradient(
-            circle at 50% 40%,
-            rgba(201,185,141,.16),
-            transparent 35%
-        ),
-
-        var(--ivory);
+        radial-gradient(circle at 50% 42%, rgba(255, 244, 193, .46), transparent 28%),
+        rgba(244, 231, 190, .78);
+    backdrop-filter: blur(7px) saturate(.9);
+    -webkit-backdrop-filter: blur(7px) saturate(.9);
 
     transition:
         opacity 1s ease,
         visibility 1s ease;
+}
+
+.intro-screen::before,
+.intro-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.intro-screen::before {
+    z-index: 1;
+    opacity: .48;
+    background:
+        repeating-linear-gradient(0deg, rgba(72, 45, 10, .06) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(255, 248, 218, .09) 0 2px, transparent 2px 7px),
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,.24) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 70% 70%, rgba(95,61,18,.16) 0 1px, transparent 1.5px);
+    background-size: auto, auto, 5px 5px, 7px 7px;
+    mix-blend-mode: multiply;
+}
+
+.intro-screen::after {
+    z-index: 8;
+    box-shadow:
+        inset 0 0 80px rgba(72, 48, 11, .52),
+        inset 0 0 18px rgba(255, 238, 170, .38);
+}
+
+.intro-page-edge {
+    position: absolute;
+    z-index: 7;
+    inset: clamp(10px, 2vw, 24px);
+    border: 1px solid rgba(255, 239, 188, .72);
+    box-shadow:
+        inset 0 0 0 5px rgba(115, 77, 25, .18),
+        inset 0 0 0 6px rgba(255, 236, 174, .42),
+        0 0 28px rgba(73, 48, 12, .24);
+    pointer-events: none;
 }
 
 .intro-curtain {
@@ -133,32 +169,37 @@ select {
     top: 0;
     bottom: 0;
     width: 50.5%;
-    z-index: 2;
+    z-index: 3;
     background:
-        linear-gradient(135deg, rgba(255,255,255,.38), transparent 35%),
-        var(--ivory);
-    border-color: rgba(201,185,141,.34);
+        linear-gradient(135deg, rgba(214, 180, 105, .52), rgba(255, 248, 220, .64));
+    box-shadow:
+        inset 0 0 70px rgba(94, 63, 19, .18),
+        0 12px 35px rgba(66, 43, 10, .28);
+    border-color: rgba(113,75,27,.46);
 }
 
 .intro-curtain-left {
     left: 0;
+    background-position: left 48%, left 48%;
     border-right: 1px solid rgba(201,185,141,.34);
     transform-origin: left center;
 }
 
 .intro-curtain-right {
     right: 0;
+    background-position: right 48%, right 48%;
     border-left: 1px solid rgba(201,185,141,.34);
     transform-origin: right center;
 }
 
 .intro-glow {
     position: absolute;
-    z-index: 1;
+    z-index: 2;
     width: min(520px, 80vw);
     aspect-ratio: 1;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(201,185,141,.22), transparent 68%);
+    background: radial-gradient(circle, rgba(255, 244, 193, .74), rgba(210,174,88,.18) 42%, transparent 68%);
+    filter: blur(3px);
 }
 
 .intro-ornament {
@@ -205,13 +246,17 @@ select {
     width: 150px;
     height: 150px;
     margin: 0 auto 28px;
-    border: 1px solid rgba(201,185,141,.72);
+    border: 1px solid rgba(105,72,22,.58);
     border-radius: 50%;
-    color: var(--charcoal);
+    color: #594117;
     font-family: var(--serif);
+    background:
+        radial-gradient(circle at 35% 30%, rgba(255,255,255,.58), transparent 28%),
+        linear-gradient(145deg, #f7edc9, #d0ad63);
     box-shadow:
-        inset 0 0 0 8px var(--ivory),
-        inset 0 0 0 9px rgba(201,185,141,.42);
+        inset 0 0 0 8px rgba(248, 237, 196, .88),
+        inset 0 0 0 9px rgba(111, 75, 24, .38),
+        0 12px 28px rgba(83, 56, 16, .22);
 }
 
 .intro-monogram span {
