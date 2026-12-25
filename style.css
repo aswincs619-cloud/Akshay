@@ -294,30 +294,70 @@ h2 {
    MUSIC
 ============================================================ */
 
-.music-button {
-
+.site-header {
     position: fixed;
-
-    right: 22px;
-
-    top: 22px;
-
+    top: 0;
+    left: 0;
+    right: 0;
     z-index: 900;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    background: rgba(248, 245, 238, 0.82);
+    border-bottom: 1px solid rgba(73, 71, 64, 0.12);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
 
+.site-header .container {
+    width: 100%;
+    max-width: 1200px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--charcoal);
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.logo-mark {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--charcoal);
+    color: var(--white);
+    font-family: var(--serif);
+    font-size: 17px;
+}
+
+.logo .dot {
+    color: var(--gold);
+}
+
+.music-button {
     width: 45px;
-
     height: 45px;
-
+    flex: 0 0 45px;
+    display: grid;
+    place-items: center;
     border-radius: 50%;
-
     border: 1px solid rgba(73,71,64,.18);
-
     background: rgba(248,245,238,.8);
-
     backdrop-filter: blur(10px);
-
     cursor: pointer;
-
     color: var(--charcoal);
 }
 
@@ -674,6 +714,31 @@ h2 {
 ============================================================ */
 
 @media (max-width: 600px) {
+
+    .site-header {
+        height: 68px;
+    }
+
+    .site-header .container {
+        padding: 0 16px;
+    }
+
+    .logo {
+        gap: 8px;
+        font-size: 18px;
+    }
+
+    .logo-mark {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+
+    .music-button {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
 
     .hero {
         background-position: 52% center;

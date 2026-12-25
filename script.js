@@ -541,7 +541,7 @@ function initializeRevealAnimations() {
 
 const receptionDate =
     new Date(
-        "December 7, 2026 17:30:00"
+        "December 7, 2026 17:00:00"
     ).getTime();
 
 
