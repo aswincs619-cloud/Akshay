@@ -95,6 +95,63 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
+        /* ============================================================
+           GSAP OPENING ANIMATION
+        ============================================================ */
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            if (typeof gsap !== "undefined" && introScreen) {
+
+                gsap.set(
+                    ".intro-content, .intro-monogram, .intro-ornament",
+                    { opacity: 0 }
+                );
+
+                gsap.set(".intro-content", { y: 28 });
+                gsap.set(".intro-monogram", { scale: .72, rotation: -8 });
+
+                const openingTimeline = gsap.timeline({
+                    defaults: { ease: "power3.out" }
+                });
+
+                openingTimeline
+                    .from(".intro-curtain-left", {
+                        xPercent: -100,
+                        duration: 1.25
+                    })
+                    .from(".intro-curtain-right", {
+                        xPercent: 100,
+                        duration: 1.25
+                    }, "<")
+                    .to(".intro-ornament", {
+                        opacity: .65,
+                        scaleX: 1,
+                        duration: .8,
+                        stagger: .12
+                    }, "-=.65")
+                    .to(".intro-monogram", {
+                        opacity: 1,
+                        scale: 1,
+                        rotation: 0,
+                        duration: 1,
+                        ease: "back.out(1.6)"
+                    }, "-=.55")
+                    .to(".intro-content", {
+                        opacity: 1,
+                        y: 0,
+                        duration: .9
+                    }, "-=.7")
+                    .from(".intro-content > *", {
+                        y: 18,
+                        opacity: 0,
+                        duration: .65,
+                        stagger: .12
+                    }, "-=.45");
+            }
+
+        });
+
     }
 
 });
@@ -256,10 +313,36 @@ if (enterInvitation) {
 
 
             /* Hide landing screen */
+            if (typeof gsap !== "undefined") {
 
-            introScreen.classList.add(
-                "hidden"
-            );
+                gsap.timeline({
+                    onComplete: () => {
+                        introScreen.classList.add("hidden");
+                    }
+                })
+                    .to(".intro-content", {
+                        y: -24,
+                        opacity: 0,
+                        scale: .96,
+                        duration: .55,
+                        ease: "power2.in"
+                    })
+                    .to(".intro-curtain-left", {
+                        xPercent: -100,
+                        duration: .9,
+                        ease: "power4.inOut"
+                    }, "-=.15")
+                    .to(".intro-curtain-right", {
+                        xPercent: 100,
+                        duration: .9,
+                        ease: "power4.inOut"
+                    }, "<");
+
+            } else {
+
+                introScreen.classList.add("hidden");
+
+            }
 
 
             /* Show invitation */
@@ -541,7 +624,7 @@ function initializeRevealAnimations() {
 
 const receptionDate =
     new Date(
-        "December 7, 2026 17:00:00"
+        "February 7, 2027 17:00:00"
     ).getTime();
 
 
@@ -873,7 +956,7 @@ function showToast(message) {
 ============================================================ */
 
 /*
- * December 2026 is too far away for a reliable
+ * February 2027 is too far away for a reliable
  * daily weather forecast.
  *
  * Connect your preferred weather API here closer

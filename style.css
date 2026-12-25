@@ -128,6 +128,60 @@ select {
         visibility 1s ease;
 }
 
+.intro-curtain {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50.5%;
+    z-index: 2;
+    background:
+        linear-gradient(135deg, rgba(255,255,255,.38), transparent 35%),
+        var(--ivory);
+    border-color: rgba(201,185,141,.34);
+}
+
+.intro-curtain-left {
+    left: 0;
+    border-right: 1px solid rgba(201,185,141,.34);
+    transform-origin: left center;
+}
+
+.intro-curtain-right {
+    right: 0;
+    border-left: 1px solid rgba(201,185,141,.34);
+    transform-origin: right center;
+}
+
+.intro-glow {
+    position: absolute;
+    z-index: 1;
+    width: min(520px, 80vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,185,141,.22), transparent 68%);
+}
+
+.intro-ornament {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    width: min(380px, 72vw);
+    height: 70px;
+    transform: translateX(-50%);
+    opacity: .65;
+    background:
+        radial-gradient(circle at 50% 50%, var(--gold) 0 3px, transparent 4px),
+        linear-gradient(var(--gold), var(--gold)) center / 42% 1px no-repeat;
+}
+
+.intro-ornament-top {
+    top: clamp(28px, 8vh, 90px);
+}
+
+.intro-ornament-bottom {
+    bottom: clamp(28px, 7vh, 80px);
+}
+
 .intro-screen.hidden {
 
     opacity: 0;
@@ -138,10 +192,39 @@ select {
 }
 
 .intro-content {
-
+    position: relative;
+    z-index: 4;
     width: min(90%, 600px);
+}
 
-    animation: introUp 1.4s ease both;
+.intro-monogram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 28px;
+    border: 1px solid rgba(201,185,141,.72);
+    border-radius: 50%;
+    color: var(--charcoal);
+    font-family: var(--serif);
+    box-shadow:
+        inset 0 0 0 8px var(--ivory),
+        inset 0 0 0 9px rgba(201,185,141,.42);
+}
+
+.intro-monogram span {
+    font-size: 3.2rem;
+    line-height: 1;
+}
+
+.intro-monogram i {
+    color: var(--gold);
+    font-family: var(--script);
+    font-size: 2.1rem;
+    font-style: normal;
+    transform: translateY(4px);
 }
 
 .intro-symbol,
